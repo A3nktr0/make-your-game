@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="icon" href="./assets/img/invader3.svg" type="image/x-icon">
+    <title>Space Invaders</title>
+</head>
+
+<body>
+    <div id="fps"></div>
+    <div id="frametime"></div>
+    <div class="overlay">
+        <div class="overlay-content">
+            <p>Commands:</p>
+            <br>
+            <ul>
+                <li>&#8592; / &#8594; to move</li>
+                <li>'SPACE' to shoot</li>
+                <li>'P' to pause</li>
+                <li>'A' to restart</li>
+                <li>'M' toggle theme</li>
+                <li>'Q' to abort</li>
+                <li>'!' to skip level (cheat)</li>
+            </ul>
+
+        </div>
+    </div>
+    <div id="scoreboard-btn">
+        <a href="/html/scoreboard.html">Scoreboard</a>
+    </div>
+    <h1>Space Invaders</h1>
+    <h5>Timer: <span id="clock">0:00</span></h5>
+    <div id="game-area">
+        <div class="hud">
+            <div id="level">Level: <span id="level-value">1</span></div>
+            <div id="score">Score: <span id="score-value">0</span></div>
+            <div id="lives">Lives: <span id="lives-value">3</span></div>
+        </div>
+    </div>
+</body>
+
+</html>
+
+<script type="module" src="/js/main.js"></script>

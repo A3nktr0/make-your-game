@@ -1,0 +1,592 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+h1 {
+    font-size: 3rem;
+    margin: 4rem 0;
+    margin-bottom: 2rem;
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    color: rgba(255, 255, 0, 0.8);
+    text-shadow: 2px 2px 5px rgba(255, 255, 255, 0.5);
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: 100vh;
+    background: url('../assets/img/space.png');
+}
+
+#clock,
+h5 {
+    padding-bottom: 2rem;
+    ;
+    align-items: center;
+    font-size: 1.5rem;
+    margin: .5rem 0;
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    color: rgba(255, 255, 0, 0.8);
+}
+
+.overlay {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: url('../assets/img/space.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    z-index: -1;
+    padding: 10px;
+    border: solid 1px rgba(255, 255, 255, 0.8);
+    border-radius: 10px;
+    box-shadow: 0 0 30px rgba(255, 255, 255, 0.5);
+
+    ul {
+        list-style: none;
+    }
+
+    p,
+    li {
+        color: rgba(255, 255, 0, 0.8);
+        text-shadow: 2px 2px 5px rgba(255, 255, 255, 0.5);
+        font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+        margin-bottom: 5px;
+    }
+}
+
+.hud {
+    display: flex;
+    justify-content: space-between;
+    color: rgba(255, 255, 255, 1);
+    width: 99%;
+    margin: 0 auto;
+    padding: 10px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-weight: 500;
+    font-size: 20px;
+}
+
+#game-area {
+    will-change: opacity;
+    opacity: 1;
+    position: relative;
+    box-shadow: 0 0 30px rgba(255, 255, 255, 0.5);
+    border-radius: 20px;
+    border: solid 1px rgba(255, 255, 255, 0.8);
+    overflow: hidden;
+}
+
+#player {
+    will-change: transform;
+    position: absolute;
+}
+
+.bullet {
+    will-change: transform;
+    position: absolute;
+}
+
+.invader {
+    will-change: transform;
+    position: absolute;
+}
+
+#pause-screen {
+    will-change: opacity;
+    position: absolute;
+    top: 25%;
+    left: 25%;
+    width: 50%;
+    height: 50%;
+    background-color: rgba(0, 0, 0, 0.9);
+    border-radius: 10px;
+    border: solid 1px rgba(255, 255, 255, 0.8);
+    box-shadow: 0 0 30px rgba(255, 255, 255, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    z-index: 100;
+    color: rgba(255, 255, 255, 1);
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-size: 20px;
+    text-shadow: 2px 2px 5px rgba(255, 255, 255, 0.5);
+}
+
+#pause-msg {
+    font-size: 50px;
+}
+
+#game-over-screen {
+    will-change: opacity;
+    position: absolute;
+    top: 25%;
+    left: 25%;
+    width: 50%;
+    height: 50%;
+    background-color: rgba(0, 0, 0, 0.9);
+    border-radius: 10px;
+    border: solid 1px rgba(255, 255, 255, 0.8);
+    box-shadow: 0 0 30px rgba(255, 255, 255, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    z-index: 100;
+    color: rgba(255, 255, 255, 1);
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-size: 20px;
+    text-shadow: 2px 2px 5px rgba(255, 255, 255, 0.5);
+}
+
+#game-over-msg {
+    font-size: 50px;
+    color: rgba(255, 0, 0, 1);
+}
+
+#launch-screen {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    z-index: 100;
+    color: rgba(255, 255, 255, 1);
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-size: 50px;
+    text-shadow: 2px 2px 5px rgba(255, 255, 255, 0.5);
+}
+
+
+#fps,
+#frametime {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    color: rgba(255, 255, 255, 1);
+    font-family: Arial, Helvetica, sans-serif;
+    font-weight: 500;
+    font-size: 20px;
+    z-index: 1000;
+}
+
+#frametime {
+    top: 40px;
+}
+
+#level-up-msg {
+    will-change: opacity;
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+    color: rgba(255, 255, 255, 1);
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-size: 50px;
+    text-shadow: 2px 2px 5px rgba(255, 255, 255, 0.5);
+}
+
+#score-handler-screen {
+    will-change: opacity;
+    position: absolute;
+    top: 25%;
+    left: 25%;
+    width: 50%;
+    height: 50%;
+    background-color: rgba(0, 0, 0, 0.9);
+    border-radius: 10px;
+    border: solid 1px rgba(255, 255, 255, 0.8);
+    box-shadow: 0 0 30px rgba(255, 255, 255, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    z-index: 100;
+    color: rgba(255, 255, 255, 1);
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-size: 20px;
+    text-shadow: 2px 2px 5px rgba(255, 255, 255, 0.5);
+
+    #score-handler-msg {
+        font-size: 30px;
+        color: rgba(255, 255, 0, 0.8);
+        text-shadow: 2px 2px 5px rgba(255, 255, 255, 0.5);
+        padding: 10px;
+        font-weight: 700;
+    }
+
+    #score-handler-input {
+        width: 50%;
+        height: 50px;
+        border-radius: 10px;
+        border: solid 1px rgba(255, 255, 255, 0.8);
+        background-color: rgba(0, 0, 0, 0.9);
+        color: rgba(255, 255, 0, 0.8);
+        text-shadow: 2px 2px 5px rgba(255, 255, 255, 0.5);
+        font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+        font-size: 18px;
+        font-weight: 600;
+        box-shadow: 0px 0px 10px rgba(255, 255, 255, 0.5);
+        cursor: pointer;
+        padding: 10px;
+        margin: 10px;
+        text-align: center;
+    }
+
+    #score-handler-btn {
+        border-radius: 10px;
+        border: solid 1px rgba(255, 255, 255, 0.8);
+        background-color: rgba(0, 0, 0, 0.9);
+        color: rgba(255, 255, 0, 0.8);
+        text-shadow: 2px 2px 5px rgba(255, 255, 255, 0.5);
+        font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+        font-size: 18px;
+        font-weight: 600;
+        box-shadow: 0px 0px 10px rgba(255, 255, 255, 0.5);
+        cursor: pointer;
+        padding: 10px;
+        margin: 10px;
+    }
+
+    #score-handler-btn:hover {
+        box-shadow: 0 0 30px rgba(255, 255, 255, 0.5);
+        color: rgba(255, 255, 0, 1);
+    }
+}
+
+#score-board-screen {
+    will-change: opacity;
+    position: relative;
+    width: 600px;
+    height: 600px;
+    background-color: rgba(0, 0, 0, 0.9);
+    border-radius: 10px;
+    border: solid 1px rgba(255, 255, 255, 0.8);
+    box-shadow: 0 0 30px rgba(255, 255, 255, 0.5);
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    flex-direction: column;
+    z-index: 100;
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-size: 18px;
+    text-shadow: 2px 2px 5px rgba(255, 255, 255, 0.5);
+    z-index: 100;
+    padding-bottom: 20px;
+}
+
+#score-board-msg {
+    font-size: 20px;
+    color: rgba(255, 255, 0, 0.8);
+    text-shadow: 2px 2px 5px rgba(255, 255, 255, 0.5);
+    padding: 10px;
+    text-align: center;
+    margin: auto;
+
+}
+
+#score-board-table {
+    margin: auto;
+    width: 80%;
+    height: 80%;
+    border-collapse: collapse;
+    border: solid 1px rgba(255, 255, 255, 0.8);
+    color: rgba(255, 255, 255, 1);
+}
+
+th,
+td {
+    border: solid 1px rgba(255, 255, 255, 0.8);
+    padding: 5px;
+    text-align: center;
+    background-color: rgba(0, 0, 0, 0.9);
+}
+
+#pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: row;
+    margin: auto;
+    color: white;
+    width: 40%;
+    justify-content: space-around;
+
+    #prev-btn,
+    #next-btn {
+        border-radius: 10px;
+        border: solid 1px rgba(255, 255, 255, 0.8);
+        background-color: rgba(0, 0, 0, 0.9);
+        color: rgba(255, 255, 0, 0.8);
+        text-shadow: 2px 2px 5px rgba(255, 255, 255, 0.5);
+        font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+        font-size: 18px;
+        font-weight: 600;
+        box-shadow: 0px 0px 10px rgba(255, 255, 255, 0.5);
+        cursor: pointer;
+        padding: 10px;
+
+    }
+
+    #prev-btn:hover,
+    #next-btn:hover {
+        box-shadow: 0 0 30px rgba(255, 255, 255, 0.5);
+        color: rgba(255, 255, 0, 1);
+    }
+
+    p {
+        color: rgba(255, 255, 0, 0.8);
+        text-shadow: 2px 2px 5px rgba(255, 255, 255, 0.5);
+        font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+        font-weight: 600;
+    }
+}
+
+#scoreboard-btn {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    border-radius: 10px;
+    border: solid 1px rgba(255, 255, 255, 0.8);
+    background-color: rgba(0, 0, 0, 0.9);
+    color: rgba(255, 255, 0, 0.8);
+    text-shadow: 2px 2px 5px rgba(255, 255, 255, 0.5);
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-size: 18px;
+    font-weight: 600;
+    box-shadow: 0px 0px 10px rgba(255, 255, 255, 0.5);
+    cursor: pointer;
+    padding: 10px;
+
+    a {
+        text-decoration: none;
+        color: rgba(255, 255, 0, 0.8);
+    }
+}
+
+#scoreboard-btn:hover {
+    box-shadow: 0 0 30px rgba(255, 255, 255, 0.5);
+
+    a {
+        color: rgba(255, 255, 0, 1);
+    }
+}
+
+#back {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    border-radius: 10px;
+    border: solid 1px rgba(255, 255, 255, 0.8);
+    background-color: rgba(0, 0, 0, 0.9);
+    color: rgba(255, 255, 0, 0.8);
+    text-shadow: 2px 2px 5px rgba(255, 255, 255, 0.5);
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-size: 18px;
+    font-weight: 600;
+    box-shadow: 0px 0px 10px rgba(255, 255, 255, 0.5);
+    cursor: pointer;
+    padding: 10px;
+
+    a {
+        text-decoration: none;
+        color: rgba(255, 255, 0, 0.8);
+    }
+}
+
+#back:hover {
+    box-shadow: 0 0 30px rgba(255, 255, 255, 0.5);
+
+    a {
+        color: rgba(255, 255, 0, 1);
+    }
+}
+
+#select-mode-screen {
+    will-change: opacity;
+    position: absolute;
+    top: 25%;
+    left: 25%;
+    width: 50%;
+    height: 50%;
+    background-color: rgba(0, 0, 0, 0.9);
+    border-radius: 10px;
+    border: solid 1px rgba(255, 255, 255, 0.8);
+    box-shadow: 0 0 30px rgba(255, 255, 255, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    z-index: 100;
+    color: rgba(255, 255, 255, 1);
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-size: 20px;
+    text-shadow: 2px 2px 5px rgba(255, 255, 255, 0.5);
+
+    #select-mode-msg {
+        font-size: 30px;
+        color: rgba(255, 255, 0, 0.8);
+        text-shadow: 2px 2px 5px rgba(255, 255, 255, 0.5);
+        padding: 10px;
+        font-weight: 700;
+    }
+
+    #arcade-mode-btn,
+    #history-mode-btn {
+        border-radius: 10px;
+        border: solid 1px rgba(255, 255, 255, 0.8);
+        background-color: rgba(0, 0, 0, 0.9);
+        color: rgba(255, 255, 0, 0.8);
+        text-shadow: 2px 2px 5px rgba(255, 255, 255, 0.5);
+        font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+        font-size: 18px;
+        font-weight: 600;
+        box-shadow: 0px 0px 10px rgba(255, 255, 255, 0.5);
+        cursor: pointer;
+        padding: 10px;
+        margin: 10px;
+    }
+
+    #arcade-mode-btn:hover,
+    #history-mode-btn:hover {
+        box-shadow: 0 0 30px rgba(255, 255, 255, 0.5);
+
+        a {
+            color: rgba(255, 255, 0, 1);
+        }
+    }
+}
+
+#dialBox {
+    position: absolute;
+    bottom: 10px;
+    height: 80px;
+    width: 90%;
+    left: 50%;
+    transform: translate(-50%, 0);
+    border-radius: 10px;
+    border: solid 1px rgba(255, 255, 0, 0.8);
+    background-color: rgba(0, 0, 0, 0.9);
+    color: rgba(255, 255, 0, 0.8);
+    text-shadow: 0 0 5px rgba(255, 255, 255, 0.5);
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-size: 18px;
+    font-weight: 600;
+    box-shadow: 0px 0px 5px rgba(255, 255, 255, 0.5);
+    cursor: pointer;
+    padding: 10px;
+    z-index: 300;
+}
+
+#player-history {
+    position: absolute;
+    width: 50px;
+    height: 50px;
+    bottom: 30%;
+    left: 50%;
+    transform: translate(-50%, 0);
+    transition: transform 2s ease-in-out;
+    animation: playerMovement 4s infinite alternate;
+}
+
+@keyframes playerMovement {
+    0% {
+        transform: translate(-50%, 0);
+    }
+
+    50% {
+        transform: translate(-50%, -20%);
+    }
+
+    100% {
+        transform: translate(-50%, 0);
+    }
+}
+
+
+@keyframes invadersMovement {
+    0% {
+        transform: translate(-50%, 0);
+    }
+
+    50% {
+        transform: translate(-50%, -20%);
+    }
+
+    100% {
+        transform: translate(-50%, 0);
+    }
+}
+
+.invaders-history {
+    position: absolute;
+    width: 50px;
+    height: 50px;
+    transform: translate(-50%, 0);
+    transition: transform 2s ease-in-out;
+    animation: invadersMovement 2s infinite alternate;
+}
+
+#invader1-history {
+    top: 40%;
+    left: 10%;
+}
+
+#invader2-history {
+    top: 25%;
+    left: 80%;
+}
+
+#invader3-history {
+    top: 10%;
+    left: 50%;
+}
+
+#boss-history {
+    position: absolute;
+    transform: translate(-50%, 0);
+    top: 10%;
+    left: 50%;
+    width: 200px;
+    height: 200px;
+    transition: transform 2s ease-in-out;
+    animation: invadersMovement 2s infinite alternate;
+}
+
+#win-screen {
+    will-change: opacity;
+    position: absolute;
+    top: 25%;
+    left: 25%;
+    width: 50%;
+    height: 50%;
+    background-color: rgba(0, 0, 0, 0.9);
+    border-radius: 10px;
+    border: solid 1px rgba(255, 255, 255, 0.8);
+    box-shadow: 0 0 30px rgba(255, 255, 255, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    z-index: 900;
+    color: rgba(255, 255, 255, 1);
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-size: 20px;
+    text-shadow: 2px 2px 5px rgba(255, 255, 255, 0.5);
+}
+
+#win-msg {
+    font-size: 50px;
+    color: rgba(255, 255, 0, 0.8);
+}
